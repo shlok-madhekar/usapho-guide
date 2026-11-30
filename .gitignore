@@ -42,3 +42,4 @@ __pycache__/
 .cf-build
 dist
 .wrangler
+.cloudflare-deploy-token

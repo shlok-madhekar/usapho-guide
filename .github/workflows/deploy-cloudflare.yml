@@ -1,0 +1,37 @@
+# Deploys usapho.one to Cloudflare on every push to main.
+# The site is built as static files (scripts/build-cloudflare.mjs) and served
+# by the worker in cloudflare/worker.ts. The daily run refreshes /contributors,
+# which used to revalidate hourly on Vercel.
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build static site
+        run: node scripts/build-cloudflare.mjs
+      - name: Deploy
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: c7818065d22d280249ae3e107647a21a

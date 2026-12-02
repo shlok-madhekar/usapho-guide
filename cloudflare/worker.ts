@@ -69,6 +69,14 @@ export default {
       }
     }
 
+    // Search Console re-checks the verification file at its exact .html URL;
+    // the asset handler would 307 it to the extensionless path instead.
+    if (/^\/google[0-9a-f]+\.html$/.test(url.pathname)) {
+      url.pathname = url.pathname.slice(0, -5);
+      const file = await env.ASSETS.fetch(new Request(url.toString(), request));
+      return new Response(file.body, { status: file.status, headers: file.headers });
+    }
+
     const res = await env.ASSETS.fetch(request);
     const c = country(request)?.slice(0, 8);
     const isPage = (res.headers.get("content-type") ?? "").startsWith("text/html");

@@ -4,18 +4,22 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import BankProblem from "@/components/BankProblem";
 import { findModule } from "@/lib/curriculum";
-import { findProblem, problemsForModule } from "@/lib/problems";
+import { PROBLEMS, findProblem, problemsForModule } from "@/lib/problems";
 import { DIFFICULTY_VAR, isSolvable } from "@/lib/problem-types";
 
 /**
  * usapho.one/problems/<id>: one problem on its own page, so it can be linked
  * from Discord or a message ("how do you do this one?") without sending
- * someone to scroll the bank. Built the first time it is asked for.
+ * someone to scroll the bank.
+ *
+ * The site is a static export on Cloudflare, so every page is built ahead of
+ * time: one per problem (about 2,700 small HTML files). Any other id is the
+ * 404 page.
  */
-export const revalidate = false;
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [];
+  return PROBLEMS.map((p) => ({ id: p.id }));
 }
 
 /** How many other problems from the same lesson are listed underneath. */

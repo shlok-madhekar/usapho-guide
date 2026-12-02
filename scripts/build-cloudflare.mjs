@@ -36,12 +36,19 @@ execSync("npx next build", {
 
 rmSync(dist, { recursive: true, force: true });
 cpSync(path.join(tmp, "out"), dist, { recursive: true });
-// the exported social images have no file extension, so name their type
 writeFileSync(
   path.join(dist, "_headers"),
-  ["/opengraph-image", "/guide/*/opengraph-image"]
-    .map((p) => `${p}\n  Content-Type: image/png\n  Cache-Control: public, max-age=86400\n`)
-    .join("\n")
+  [
+    // the exported social images have no file extension, so name their type
+    ...["/opengraph-image", "/guide/*/opengraph-image"].map(
+      (p) => `${p}\n  Content-Type: image/png\n  Cache-Control: public, max-age=86400\n`
+    ),
+    // Scripts, styles and fonts under /_next/static have a content hash in
+    // their names, so a changed file always gets a new URL. Let browsers keep
+    // them for a year without asking again; by default every page view
+    // revalidated each of the ~30 a page loads.
+    "/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n",
+  ].join("\n")
 );
 rmSync(tmp, { recursive: true, force: true });
 console.log("static site ready in dist/");

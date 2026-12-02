@@ -42,7 +42,8 @@ export default function RootLayout({
             <ProgressProvider>{children}</ProgressProvider>
           </AuthProvider>
         </ThemeProvider>
-        <Analytics />
+        {/* Vercel's analytics only exists on Vercel; the Cloudflare build skips it */}
+        {process.env.CF_EXPORT !== "1" && <Analytics />}
         <Tracker />
       </body>
     </html>

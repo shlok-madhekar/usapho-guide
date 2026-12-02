@@ -38,3 +38,8 @@ next-env.d.ts
 
 # python
 __pycache__/
+
+.cf-build
+dist
+.wrangler
+.cloudflare-deploy-token

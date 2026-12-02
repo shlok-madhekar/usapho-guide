@@ -11,15 +11,19 @@ import { DIVISIONS } from "@/lib/curriculum";
 import { LESSONS } from "@/content/lessons";
 import { TOTAL_SOLVABLE } from "@/lib/problem-counts";
 import { DIFFICULTY_VAR } from "@/lib/problem-types";
-import { dailyLesson, dailyProblem, dailyToday, formatDailyDate } from "@/lib/daily";
+import {
+  DAILY_AHEAD,
+  dailyLesson,
+  dailyProblem,
+  dailyToday,
+  formatDailyDate,
+  shiftDate,
+} from "@/lib/daily";
+import { DailyByDate } from "./daily/DailyClock";
 
 const REPO = "https://github.com/shlok-madhekar/usapho-guide";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
-
-// rebuilt every few minutes, so the problem of the day turns over soon after
-// midnight Pacific
-export const revalidate = 300;
 
 /** Counted at build time from the files themselves, so it never goes stale. */
 function simCount() {
@@ -52,9 +56,11 @@ const STEPS = [
 export default function Home() {
   const lessons = Object.keys(LESSONS).length;
   const sims = simCount();
+  // The page is static and rebuilt by the daily deploy a little after
+  // midnight Pacific. Tomorrow's card is built too, and DailyByDate shows the
+  // one for the reader's date, so the box turns over at midnight on the dot.
   const today = dailyToday();
-  const daily = dailyProblem(today);
-  const dailyFrom = daily && dailyLesson(daily);
+  const dailyDays = Array.from({ length: DAILY_AHEAD + 1 }, (_, i) => shiftDate(today, i));
 
   const stats = [
     { value: String(lessons), label: "lessons, F=ma through USAPhO" },
@@ -114,44 +120,11 @@ export default function Home() {
           ))}
         </dl>
 
-        {daily && (
-          <section className="mt-16 grid gap-6 md:grid-cols-[15rem_1fr] md:gap-12">
-            <div>
-              <h2 className="text-2xl font-bold text-[var(--ink-strong)]">
-                Problem of the day
-              </h2>
-              <p className="sans mt-2 text-sm leading-relaxed text-[var(--ink-soft)]">
-                {formatDailyDate(today)}. The same problem for everyone, new
-                each day at midnight Pacific.
-              </p>
-            </div>
-            <article className="border border-[var(--rule-strong)] p-5">
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h3 className="text-[1.1rem] font-semibold text-[var(--ink-strong)]">
-                  {daily.name}
-                </h3>
-                <span className="label" style={{ color: DIFFICULTY_VAR[daily.difficulty] }}>
-                  {daily.difficulty}
-                </span>
-                {dailyFrom && (
-                  <span className="sans text-xs text-[var(--ink-faint)]">
-                    {dailyFrom.title}
-                  </span>
-                )}
-              </div>
-              <div className="prose mt-3 max-w-none text-[0.97rem]">
-                <Markish text={daily.statement} />
-              </div>
-              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-                <Link prefetch={false} href="/daily" className="btn">
-                  Solve it
-                </Link>
-                <span className="sans text-sm text-[var(--ink-soft)]">
-                  Checked on the page, with a full solution.
-                </span>
-              </div>
-            </article>
-          </section>
+        {dailyProblem(today) && (
+          <DailyByDate
+            builtToday={today}
+            days={Object.fromEntries(dailyDays.map((d) => [d, <DailySection key={d} date={d} />]))}
+          />
         )}
 
         <section className="mt-20">
@@ -286,5 +259,45 @@ export default function Home() {
         </footer>
       </main>
     </>
+  );
+}
+
+/** The problem of the day box for one date. */
+function DailySection({ date }: { date: string }) {
+  const daily = dailyProblem(date);
+  if (!daily) return null;
+  const dailyFrom = dailyLesson(daily);
+  return (
+    <section className="mt-16 grid gap-6 md:grid-cols-[15rem_1fr] md:gap-12">
+      <div>
+        <h2 className="text-2xl font-bold text-[var(--ink-strong)]">Problem of the day</h2>
+        <p className="sans mt-2 text-sm leading-relaxed text-[var(--ink-soft)]">
+          {formatDailyDate(date)}. The same problem for everyone, new each day at midnight
+          Pacific.
+        </p>
+      </div>
+      <article className="border border-[var(--rule-strong)] p-5">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h3 className="text-[1.1rem] font-semibold text-[var(--ink-strong)]">{daily.name}</h3>
+          <span className="label" style={{ color: DIFFICULTY_VAR[daily.difficulty] }}>
+            {daily.difficulty}
+          </span>
+          {dailyFrom && (
+            <span className="sans text-xs text-[var(--ink-faint)]">{dailyFrom.title}</span>
+          )}
+        </div>
+        <div className="prose mt-3 max-w-none text-[0.97rem]">
+          <Markish text={daily.statement} />
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Link prefetch={false} href="/daily" className="btn">
+            Solve it
+          </Link>
+          <span className="sans text-sm text-[var(--ink-soft)]">
+            Checked on the page, with a full solution.
+          </span>
+        </div>
+      </article>
+    </section>
   );
 }

@@ -95,3 +95,19 @@ export function DailyNext({
     </p>
   );
 }
+
+/**
+ * Shows the entry for the reader's date out of a few built ahead of time
+ * (the home page builds today's and tomorrow's problem). If the reader's
+ * date has none, because a deploy did not run, the build day's stays up.
+ */
+export function DailyByDate({
+  builtToday,
+  days,
+}: {
+  builtToday: string;
+  days: Record<string, React.ReactNode>;
+}) {
+  const today = useDailyToday(builtToday);
+  return <>{days[today] ?? days[builtToday]}</>;
+}

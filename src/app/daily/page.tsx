@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import DailyView from "./DailyView";
-import { dailyToday } from "@/lib/daily";
+import { DailyRollover } from "./DailyClock";
+import { DAILY_AHEAD, dailyToday, shiftDate } from "@/lib/daily";
 
 export const metadata: Metadata = {
   title: "Problem of the day",
@@ -9,9 +10,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/daily" },
 };
 
-// rebuilt every few minutes, so the new problem appears soon after midnight
-export const revalidate = 300;
-
+/**
+ * Today's problem as of the build. The deploy runs once a day a little after
+ * midnight Pacific; a reader who gets to the new day before it does is sent
+ * on to that day's page, which the build made ahead of time.
+ */
 export default function DailyPage() {
-  return <DailyView date={dailyToday()} />;
+  const today = dailyToday();
+  return (
+    <>
+      <DailyRollover builtToday={today} latest={shiftDate(today, DAILY_AHEAD)} />
+      <DailyView date={today} />
+    </>
+  );
 }

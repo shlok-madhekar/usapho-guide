@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
 import DailyView from "../DailyView";
-import { DAILY_START, dailyToday, formatDailyDate, isDailyDate } from "@/lib/daily";
+import { dailyDates, formatDailyDate } from "@/lib/daily";
 
-// past days are built on first visit and kept; the window only matters for
-// the day that has just ended
-export const revalidate = 300;
+/**
+ * One page per day, from the first day through DAILY_AHEAD days past the
+ * build, all built ahead of time (the site is a static export). Any other
+ * date is the 404 page. Whether a day is today, past or still to come is
+ * worked out in the reader's browser; see DailyClock.
+ */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [];
+  return dailyDates().map((date) => ({ date }));
 }
 
 export function generateMetadata({ params }: { params: { date: string } }): Metadata {
-  if (!isDailyDate(params.date)) return {};
   return {
     title: `Problem of the day, ${formatDailyDate(params.date)}`,
     alternates: { canonical: `/daily/${params.date}` },
@@ -20,10 +22,5 @@ export function generateMetadata({ params }: { params: { date: string } }): Meta
 }
 
 export default function PastDailyPage({ params }: { params: { date: string } }) {
-  const { date } = params;
-  const today = dailyToday();
-  // no peeking ahead, and nothing before the first day
-  if (!isDailyDate(date) || date < DAILY_START || date > today) notFound();
-  if (date === today) redirect("/daily");
-  return <DailyView date={date} />;
+  return <DailyView date={params.date} />;
 }

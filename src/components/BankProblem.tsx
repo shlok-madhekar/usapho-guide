@@ -227,7 +227,7 @@ function BankProblemInner({
               onKeyDown={(e) => e.key === "Enter" && check()}
               placeholder="Answer"
               aria-label={p.unit ? `Answer in ${p.unit}` : "Answer"}
-              title="You can enter 3.75e10, 3.75x10^10, a fraction like 3/4, or a multiple of pi like pi/2"
+              title="Anything within 2% of the answer counts, so 3 significant figures is enough. You can enter 3.75e10, 3.75x10^10, a fraction like 3/4, or a multiple of pi like pi/2"
               className="w-32"
               style={
                 verdict === "right"
@@ -248,7 +248,12 @@ function BankProblemInner({
               {verdict === "right" && (
                 <span className="font-medium text-[var(--ok)]">Correct</span>
               )}
-              {verdict === "wrong" && <span className="text-[var(--bad)]">Not that</span>}
+              {verdict === "wrong" && (
+                <span className="text-[var(--bad)]">
+                  Not that{" "}
+                  <span className="text-[var(--ink-faint)]">(within 2% counts)</span>
+                </span>
+              )}
               {note && (
                 <span className={`text-[var(--ink-soft)] ${verdict ? "ml-2" : ""}`}>
                   {verdict && <span className="sr-only">. </span>}

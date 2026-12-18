@@ -388,7 +388,7 @@
   {
     "id": "tk-units-23",
     "name": "Speed of sound from dimensional analysis",
-    "module": "units-estimation",
+    "module": "wave-basics",
     "difficulty": "Easy",
     "tags": [
       "dimensional analysis",
@@ -424,7 +424,7 @@
   {
     "id": "tk-units-25",
     "name": "Energy released by a hurricane in a day",
-    "module": "units-estimation",
+    "module": "first-law",
     "difficulty": "Normal",
     "tags": [
       "Fermi estimate",
@@ -460,7 +460,7 @@
   {
     "id": "tk-units-27",
     "name": "Air molecules in a bedroom",
-    "module": "units-estimation",
+    "module": "ideal-gas",
     "difficulty": "Easy",
     "tags": [
       "Fermi estimate",
@@ -478,7 +478,7 @@
   {
     "id": "tk-units-28",
     "name": "Building the Stefan-Boltzmann constant",
-    "module": "units-estimation",
+    "module": "first-law",
     "difficulty": "Normal",
     "tags": [
       "dimensional analysis",
@@ -496,7 +496,7 @@
   {
     "id": "tk-units-29",
     "name": "The Planck length",
-    "module": "units-estimation",
+    "module": "de-broglie",
     "difficulty": "Normal",
     "tags": [
       "dimensional analysis",
@@ -781,7 +781,7 @@
   {
     "id": "tk-vec-15",
     "name": "Magnetic force on an ion",
-    "module": "vectors",
+    "module": "magnetic-force",
     "difficulty": "Normal",
     "tags": [
       "cross product",
@@ -1019,7 +1019,7 @@
   {
     "id": "tk-vec-28",
     "name": "Proton in a general field",
-    "module": "vectors",
+    "module": "magnetic-force",
     "difficulty": "Normal",
     "tags": [
       "cross product",
@@ -1675,7 +1675,7 @@
   {
     "id": "tk-int-06",
     "name": "Total charge from a ramping current",
-    "module": "integrals",
+    "module": "current-resistance",
     "difficulty": "Normal",
     "tags": [
       "current",
@@ -1745,7 +1745,7 @@
   {
     "id": "tk-int-10",
     "name": "RMS of a sinusoidal voltage",
-    "module": "integrals",
+    "module": "current-resistance",
     "difficulty": "Easy",
     "tags": [
       "average value",
@@ -1798,7 +1798,7 @@
   {
     "id": "tk-int-13",
     "name": "Energy stored in a charging capacitor",
-    "module": "integrals",
+    "module": "conductors-capacitance",
     "difficulty": "Easy",
     "tags": [
       "capacitor",
@@ -2171,7 +2171,7 @@
   {
     "id": "tk-approx-04",
     "name": "Fraction of a sample decayed in a short time",
-    "module": "approximations",
+    "module": "radioactivity",
     "difficulty": "Easy",
     "tags": [
       "exponential expansion",
@@ -2207,7 +2207,7 @@
   {
     "id": "tk-approx-06",
     "name": "Gamma factor for a slow particle",
-    "module": "approximations",
+    "module": "sr-kinematics",
     "difficulty": "Easy",
     "tags": [
       "binomial approximation",
@@ -2225,7 +2225,7 @@
   {
     "id": "tk-approx-07",
     "name": "Area expansion of a metal plate",
-    "module": "approximations",
+    "module": "first-law",
     "difficulty": "Easy",
     "tags": [
       "binomial approximation",
@@ -2279,7 +2279,7 @@
   {
     "id": "tk-approx-10",
     "name": "Refraction at a small angle of incidence",
-    "module": "approximations",
+    "module": "reflection-refraction",
     "difficulty": "Easy",
     "tags": [
       "small angle",
@@ -2297,7 +2297,7 @@
   {
     "id": "tk-approx-11",
     "name": "Second-order correction to kinetic energy",
-    "module": "approximations",
+    "module": "relativistic-energy",
     "difficulty": "Easy",
     "tags": [
       "binomial approximation",
@@ -2369,7 +2369,7 @@
   {
     "id": "tk-approx-15",
     "name": "Deviation by a thin prism",
-    "module": "approximations",
+    "module": "reflection-refraction",
     "difficulty": "Easy",
     "tags": [
       "small angle",
@@ -2423,7 +2423,7 @@
   {
     "id": "tk-approx-18",
     "name": "Redshift of a receding star",
-    "module": "approximations",
+    "module": "doppler",
     "difficulty": "Easy",
     "tags": [
       "binomial approximation",
@@ -2441,7 +2441,7 @@
   {
     "id": "tk-approx-19",
     "name": "Length contraction of an airliner",
-    "module": "approximations",
+    "module": "sr-kinematics",
     "difficulty": "Easy",
     "tags": [
       "binomial approximation",
@@ -2477,7 +2477,7 @@
   {
     "id": "tk-approx-21",
     "name": "Field of a distant dipole",
-    "module": "approximations",
+    "module": "coulomb-superposition",
     "difficulty": "Easy",
     "tags": [
       "binomial approximation",
@@ -2586,7 +2586,7 @@
   {
     "id": "tk-approx-27",
     "name": "Counting Newton's rings",
-    "module": "approximations",
+    "module": "thin-film",
     "difficulty": "Normal",
     "tags": [
       "binomial approximation",
@@ -2623,7 +2623,7 @@
   {
     "id": "tk-approx-29",
     "name": "Why GPS clocks need a correction",
-    "module": "approximations",
+    "module": "sr-kinematics",
     "difficulty": "Normal",
     "tags": [
       "binomial approximation",
@@ -2769,7 +2769,7 @@
   {
     "id": "tk-strat-07",
     "name": "Field at the Midpoint of Two Equal Charges",
-    "module": "problem-strategy",
+    "module": "coulomb-superposition",
     "difficulty": "Easy",
     "tags": [
       "symmetry",
@@ -2805,7 +2805,7 @@
   {
     "id": "tk-strat-09",
     "name": "Balanced Wheatstone Bridge",
-    "module": "problem-strategy",
+    "module": "tricky-networks",
     "difficulty": "Easy",
     "tags": [
       "symmetry",
@@ -2841,7 +2841,7 @@
   {
     "id": "tk-strat-11",
     "name": "Ring of Charge on Its Axis",
-    "module": "problem-strategy",
+    "module": "charge-distributions",
     "difficulty": "Normal",
     "tags": [
       "symmetry",
@@ -2931,7 +2931,7 @@
   {
     "id": "tk-strat-16",
     "name": "Cube of Resistors: Body Diagonal",
-    "module": "problem-strategy",
+    "module": "tricky-networks",
     "difficulty": "Normal",
     "tags": [
       "symmetry",
@@ -2949,7 +2949,7 @@
   {
     "id": "tk-strat-17",
     "name": "Infinite Ladder Network",
-    "module": "problem-strategy",
+    "module": "tricky-networks",
     "difficulty": "Normal",
     "tags": [
       "symmetry",
@@ -3057,7 +3057,7 @@
   {
     "id": "tk-strat-23",
     "name": "Cube of Resistors: Face Diagonal",
-    "module": "problem-strategy",
+    "module": "tricky-networks",
     "difficulty": "Hard",
     "tags": [
       "symmetry",
@@ -3075,7 +3075,7 @@
   {
     "id": "tk-strat-24",
     "name": "Uniform Sphere with an Off-Center Cavity",
-    "module": "problem-strategy",
+    "module": "gauss-law",
     "difficulty": "Hard",
     "tags": [
       "superposition",
@@ -3147,7 +3147,7 @@
   {
     "id": "tk-strat-28",
     "name": "Flux Through One Face from a Corner Charge",
-    "module": "problem-strategy",
+    "module": "gauss-law",
     "difficulty": "Hard",
     "tags": [
       "symmetry",
@@ -3165,7 +3165,7 @@
   {
     "id": "tk-strat-29",
     "name": "Infinite Grid of Resistors",
-    "module": "problem-strategy",
+    "module": "tricky-networks",
     "difficulty": "Hard",
     "tags": [
       "symmetry",
@@ -3364,7 +3364,7 @@
   {
     "id": "tk-data-10",
     "name": "Resistance from a V-I graph",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Easy",
     "tags": [
       "slope",
@@ -3418,7 +3418,7 @@
   {
     "id": "tk-data-13",
     "name": "Capacitance from a semi-log discharge plot",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Normal",
     "tags": [
       "semi-log",
@@ -3437,7 +3437,7 @@
   {
     "id": "tk-data-14",
     "name": "Half-life from a semi-log decay plot",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Easy",
     "tags": [
       "semi-log",
@@ -3455,7 +3455,7 @@
   {
     "id": "tk-data-15",
     "name": "Ohm's law with a contact-resistance intercept",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Easy",
     "tags": [
       "intercept",
@@ -3473,7 +3473,7 @@
   {
     "id": "tk-data-16",
     "name": "Planck's constant from stopping voltage versus frequency",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Normal",
     "tags": [
       "slope",
@@ -3491,7 +3491,7 @@
   {
     "id": "tk-data-17",
     "name": "Least-squares slope of resistance versus temperature",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Normal",
     "tags": [
       "least-squares",
@@ -3654,7 +3654,7 @@
   {
     "id": "tk-data-26",
     "name": "Focal length from the intercept of a 1/v versus 1/u plot",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Normal",
     "tags": [
       "linearization",
@@ -3673,7 +3673,7 @@
   {
     "id": "tk-data-27",
     "name": "Half-life with a constant background",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Normal",
     "tags": [
       "semi-log",
@@ -3710,7 +3710,7 @@
   {
     "id": "tk-data-29",
     "name": "Uncertainty in Planck's constant from a fitted slope",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Normal",
     "tags": [
       "least-squares",

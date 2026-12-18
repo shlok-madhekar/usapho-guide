@@ -21,8 +21,15 @@ const nextConfig = {
 function remarkDisplayStyleDoubleDollar() {
   return (tree, file) => {
     const source = String(file.value ?? "");
-    const walk = (node) => {
-      if (node.type === "inlineMath") {
+    // only math that stands on its own: a paragraph holding nothing but $$
+    // math and punctuation. $$ in the middle of a sentence stays text style
+    // so it does not stretch the line.
+    const standalone = (para) =>
+      para.children.every(
+        (c) => c.type === "inlineMath" || (c.type === "text" && /^[\s.,;:]*$/.test(c.value))
+      );
+    const walk = (node, parent) => {
+      if (node.type === "inlineMath" && parent?.type === "paragraph" && standalone(parent)) {
         const at = node.position?.start?.offset;
         if (at != null && source.startsWith("$$", at) && !node.value.startsWith("\\displaystyle")) {
           node.value = `\\displaystyle ${node.value}`;
@@ -30,9 +37,9 @@ function remarkDisplayStyleDoubleDollar() {
           if (text && text.type === "text") text.value = node.value;
         }
       }
-      for (const child of node.children ?? []) walk(child);
+      for (const child of node.children ?? []) walk(child, node);
     };
-    walk(tree);
+    walk(tree, null);
   };
 }
 

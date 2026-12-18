@@ -21,8 +21,12 @@ function readToken(): string | null {
     if (saved) return saved;
     const old = sessionStorage.getItem(KEY);
     if (old) {
-      localStorage.setItem(KEY, old);
-      sessionStorage.removeItem(KEY);
+      try {
+        localStorage.setItem(KEY, old);
+        sessionStorage.removeItem(KEY);
+      } catch {
+        /* keep using it for this tab */
+      }
     }
     return old;
   } catch {
@@ -62,9 +66,15 @@ export function useGitHub() {
     }
     setToken(saved);
     fetch("/api/content?resource=me", { headers: { "x-github-token": saved } })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((r) => {
+        if (r.ok) return r.json();
+        // only a token GitHub rejected is dropped; a network blip or a 5xx
+        // must not sign the contributor out for good
+        return Promise.reject(r.status === 401 || r.status === 403 ? "revoked" : "unreachable");
+      })
       .then((d) => setLogin(d.login))
-      .catch(() => {
+      .catch((why) => {
+        if (why !== "revoked") return;
         writeToken(null);
         setToken(null);
       })

@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "usapho",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // static files (scripts, styles, sims, problems.json) skip the worker
+    "run_worker_first": ["/*", "!/_next/*", "!/sims/*", "!/fonts/*", "!/*.json", "!/*.txt", "!/*.svg", "!/*.png", "!/*.ico", "!/*.woff2"]
+  },
+  "alias": {
+    "next/server": "./cloudflare/shims/next-server.ts",
+    "next/headers": "./cloudflare/shims/next-headers.ts",
+    "server-only": "./cloudflare/shims/empty.ts"
+  },
+  "vars": {
+    "SITE_ENV": "production",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://zcpkoxqrxadaeanilqci.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpjcGtveHFyeGFkYWVhbmlscWNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg4MTUyODEsImV4cCI6MjEwNDM5MTI4MX0.SjhNUYRE2Hqa02RtsxrRIx7a_5Hxvpq_p3AXg9IIqK8",
+    "NEXT_PUBLIC_GITHUB_CLIENT_ID": "Ov23liOThRsHEENfopA5",
+    "GITHUB_REPO": "shlok-madhekar/usapho-guide"
+  },
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "usapho.one", "custom_domain": true },
+    { "pattern": "www.usapho.one", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": false
+}

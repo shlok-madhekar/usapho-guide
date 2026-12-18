@@ -6,6 +6,7 @@ import { DIVISIONS, allModules } from "@/lib/curriculum";
 import { MODULE_STATUS_META, ModuleStatus, useProgress } from "@/lib/progress";
 import { TOTAL_PROBLEMS, TOTAL_SOLVABLE } from "@/lib/problem-counts";
 import { useAuth } from "@/lib/auth";
+import ProgressBackup from "@/components/ProgressBackup";
 
 const STATUSES: ModuleStatus[] = ["reading", "practicing", "complete", "skipped"];
 
@@ -103,11 +104,18 @@ export default function ProgressPage() {
               </section>
             ))}
 
+            <ProgressBackup />
+
             <button
               onClick={() => {
-                if (confirm("Clear all progress? This cannot be undone.")) reset();
+                if (
+                  confirm(
+                    "Clear all progress? This cannot be undone, unless you saved a copy to a file first."
+                  )
+                )
+                  reset();
               }}
-              className="sans mt-10 text-sm text-[var(--ink-faint)] hover:text-[var(--bad)]"
+              className="sans mt-8 text-sm text-[var(--ink-faint)] hover:text-[var(--bad)]"
             >
               Clear all progress
             </button>

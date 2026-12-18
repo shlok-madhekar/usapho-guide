@@ -12,9 +12,33 @@ const nextConfig = {
   ...(staticExport ? { output: "export", images: { unoptimized: true } } : {}),
 };
 
+/**
+ * Lessons write most standalone equations on one line as $$...$$. remark-math
+ * reads a one-line $$...$$ as inline math, so KaTeX set those in text style,
+ * with shrunken fractions and sums. Setting them in \displaystyle gives the
+ * full-size layout the author meant without moving them off the left margin.
+ */
+function remarkDisplayStyleDoubleDollar() {
+  return (tree, file) => {
+    const source = String(file.value ?? "");
+    const walk = (node) => {
+      if (node.type === "inlineMath") {
+        const at = node.position?.start?.offset;
+        if (at != null && source.startsWith("$$", at) && !node.value.startsWith("\\displaystyle")) {
+          node.value = `\\displaystyle ${node.value}`;
+          const text = node.data?.hChildren?.[0];
+          if (text && text.type === "text") text.value = node.value;
+        }
+      }
+      for (const child of node.children ?? []) walk(child);
+    };
+    walk(tree);
+  };
+}
+
 const withMDX = createMDX({
   options: {
-    remarkPlugins: [remarkMath],
+    remarkPlugins: [remarkMath, remarkDisplayStyleDoubleDollar],
     rehypePlugins: [rehypeKatex],
   },
 });

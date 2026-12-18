@@ -30,7 +30,7 @@ export const PROBLEM_STATUS_ORDER: ProblemStatus[] = [
   "reviewed",
 ];
 
-interface ProgressState {
+export interface ProgressState {
   modules: Record<string, ModuleStatus>;
   problems: Record<string, ProblemStatus>;
 }
@@ -44,6 +44,8 @@ interface ProgressContextValue extends ProgressState {
   cycleProblem: (id: string) => void;
   setProblem: (id: string, status: ProblemStatus) => void;
   reset: () => void;
+  /** Merges a saved copy (from a progress file) into the current progress. */
+  restore: (saved: ProgressState) => void;
 }
 
 const KEY = "usapho-guide-progress-v1";
@@ -64,6 +66,52 @@ function mergeProgress(local: ProgressState, remote: ProgressState): ProgressSta
     if (!cur || rank(status) > rank(cur)) problems[id] = status;
   }
   return { modules: { ...local.modules, ...remote.modules }, problems };
+}
+
+const MODULE_STATUSES = Object.keys(MODULE_STATUS_META) as ModuleStatus[];
+
+/**
+ * Reads a progress file (or anything else the reader picked) into progress
+ * state. Only known lesson-status and problem-status values are kept, so a
+ * wrong or hand-edited file cannot put junk into storage. Returns null if it
+ * is not a progress file at all.
+ */
+export function parseProgressFile(text: string): ProgressState | null {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!isRecord(data) || !isRecord(data.modules) || !isRecord(data.problems)) return null;
+  const modules: ProgressState["modules"] = {};
+  for (const [slug, status] of Object.entries(data.modules))
+    if (MODULE_STATUSES.includes(status as ModuleStatus)) modules[slug] = status as ModuleStatus;
+  const problems: ProgressState["problems"] = {};
+  for (const [id, status] of Object.entries(data.problems))
+    if (PROBLEM_STATUS_ORDER.includes(status as ProblemStatus))
+      problems[id] = status as ProblemStatus;
+  return { modules, problems };
+}
+
+/**
+ * Restoring adds to what is here rather than replacing it, so loading an old
+ * file never loses work done since: a problem keeps whichever status is
+ * further along, and a lesson keeps its status here unless it has none yet.
+ */
+function restoreProgress(current: ProgressState, saved: ProgressState): ProgressState {
+  const rank = (s: ProblemStatus) => PROBLEM_STATUS_ORDER.indexOf(s);
+  const problems = { ...current.problems };
+  for (const [id, status] of Object.entries(saved.problems)) {
+    const cur = problems[id];
+    if (!cur || rank(status) > rank(cur)) problems[id] = status;
+  }
+  const modules = { ...current.modules };
+  for (const [slug, status] of Object.entries(saved.modules)) {
+    const cur = modules[slug];
+    if (!cur || cur === "not-started") modules[slug] = status;
+  }
+  return { modules, problems };
 }
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
@@ -190,6 +238,11 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
 
   const reset = useCallback(() => setState(EMPTY), []);
 
+  const restore = useCallback(
+    (saved: ProgressState) => setState((s) => restoreProgress(s, saved)),
+    []
+  );
+
   const value = useMemo(
     () => ({
       ...state,
@@ -200,8 +253,20 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       cycleProblem,
       setProblem,
       reset,
+      restore,
     }),
-    [state, ready, userId, pulledFor, syncing, setModuleStatus, cycleProblem, setProblem, reset]
+    [
+      state,
+      ready,
+      userId,
+      pulledFor,
+      syncing,
+      setModuleStatus,
+      cycleProblem,
+      setProblem,
+      reset,
+      restore,
+    ]
   );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

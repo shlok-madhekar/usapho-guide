@@ -12,8 +12,8 @@
     "total": 31
   },
   "approximations": {
-    "solvable": 33,
-    "total": 33
+    "solvable": 21,
+    "total": 21
   },
   "banked-curves": {
     "solvable": 33,
@@ -44,8 +44,8 @@
     "total": 33
   },
   "charge-distributions": {
-    "solvable": 30,
-    "total": 30
+    "solvable": 31,
+    "total": 31
   },
   "circular-motion": {
     "solvable": 32,
@@ -53,35 +53,35 @@
   },
   "collisions": {
     "solvable": 31,
-    "total": 40
+    "total": 41
   },
   "conductors-capacitance": {
-    "solvable": 30,
-    "total": 30
+    "solvable": 31,
+    "total": 33
   },
   "coulomb-superposition": {
-    "solvable": 30,
-    "total": 30
+    "solvable": 32,
+    "total": 32
   },
   "coupled-oscillators": {
     "solvable": 30,
     "total": 30
   },
   "current-resistance": {
-    "solvable": 33,
-    "total": 33
+    "solvable": 35,
+    "total": 36
   },
   "data-graphs": {
-    "solvable": 33,
-    "total": 34
+    "solvable": 23,
+    "total": 24
   },
   "data-uncertainty": {
-    "solvable": 33,
-    "total": 33
+    "solvable": 43,
+    "total": 43
   },
   "de-broglie": {
-    "solvable": 33,
-    "total": 33
+    "solvable": 34,
+    "total": 35
   },
   "derivatives": {
     "solvable": 30,
@@ -96,8 +96,8 @@
     "total": 33
   },
   "doppler": {
-    "solvable": 30,
-    "total": 30
+    "solvable": 31,
+    "total": 31
   },
   "effective-potentials": {
     "solvable": 30,
@@ -105,11 +105,11 @@
   },
   "electric-potential": {
     "solvable": 33,
-    "total": 33
+    "total": 34
   },
   "energy-conservation": {
     "solvable": 31,
-    "total": 36
+    "total": 35
   },
   "entropy": {
     "solvable": 30,
@@ -117,11 +117,11 @@
   },
   "faraday-lenz": {
     "solvable": 30,
-    "total": 32
+    "total": 30
   },
   "first-law": {
-    "solvable": 33,
-    "total": 33
+    "solvable": 36,
+    "total": 36
   },
   "four-vectors": {
     "solvable": 30,
@@ -136,8 +136,8 @@
     "total": 32
   },
   "gauss-law": {
-    "solvable": 32,
-    "total": 33
+    "solvable": 34,
+    "total": 35
   },
   "gravitation": {
     "solvable": 30,
@@ -148,28 +148,28 @@
     "total": 32
   },
   "ideal-gas": {
-    "solvable": 30,
-    "total": 30
+    "solvable": 32,
+    "total": 32
   },
   "inductance": {
     "solvable": 30,
     "total": 30
   },
   "integrals": {
-    "solvable": 30,
-    "total": 30
+    "solvable": 27,
+    "total": 27
   },
   "keplers-laws": {
     "solvable": 31,
-    "total": 31
+    "total": 32
   },
   "kinetic-theory": {
     "solvable": 34,
-    "total": 35
+    "total": 34
   },
   "kirchhoff": {
     "solvable": 34,
-    "total": 35
+    "total": 34
   },
   "lagrangian": {
     "solvable": 30,
@@ -177,11 +177,11 @@
   },
   "lenses-mirrors": {
     "solvable": 31,
-    "total": 32
+    "total": 31
   },
   "magnetic-force": {
-    "solvable": 33,
-    "total": 33
+    "solvable": 35,
+    "total": 36
   },
   "moment-of-inertia": {
     "solvable": 33,
@@ -193,7 +193,7 @@
   },
   "motion-1d": {
     "solvable": 36,
-    "total": 37
+    "total": 36
   },
   "motion-graphs": {
     "solvable": 33,
@@ -205,7 +205,7 @@
   },
   "newtons-laws-fbd": {
     "solvable": 33,
-    "total": 37
+    "total": 36
   },
   "non-inertial-frames": {
     "solvable": 30,
@@ -221,7 +221,7 @@
   },
   "pendulums": {
     "solvable": 30,
-    "total": 34
+    "total": 35
   },
   "photoelectric": {
     "solvable": 35,
@@ -233,51 +233,51 @@
   },
   "power": {
     "solvable": 30,
-    "total": 31
+    "total": 32
   },
   "pressure-buoyancy": {
     "solvable": 30,
     "total": 37
   },
   "problem-strategy": {
-    "solvable": 30,
-    "total": 30
+    "solvable": 21,
+    "total": 21
   },
   "projectiles": {
     "solvable": 33,
-    "total": 39
+    "total": 38
   },
   "pv-diagrams": {
     "solvable": 33,
     "total": 33
   },
   "radioactivity": {
-    "solvable": 33,
-    "total": 33
+    "solvable": 34,
+    "total": 34
   },
   "rc-circuits": {
     "solvable": 34,
     "total": 34
   },
   "reflection-refraction": {
-    "solvable": 30,
-    "total": 30
+    "solvable": 32,
+    "total": 32
   },
   "relative-motion": {
     "solvable": 30,
     "total": 31
   },
   "relativistic-energy": {
-    "solvable": 30,
-    "total": 30
+    "solvable": 32,
+    "total": 32
   },
   "rolling": {
     "solvable": 33,
-    "total": 36
+    "total": 37
   },
   "rotational-dynamics": {
     "solvable": 33,
-    "total": 39
+    "total": 38
   },
   "shm": {
     "solvable": 33,
@@ -288,8 +288,8 @@
     "total": 32
   },
   "sr-kinematics": {
-    "solvable": 31,
-    "total": 32
+    "solvable": 34,
+    "total": 34
   },
   "standing-waves": {
     "solvable": 33,
@@ -300,27 +300,27 @@
     "total": 31
   },
   "thin-film": {
-    "solvable": 33,
-    "total": 33
+    "solvable": 34,
+    "total": 34
   },
   "torque-equilibrium": {
     "solvable": 30,
-    "total": 32
-  },
-  "tricky-networks": {
-    "solvable": 30,
-    "total": 30
-  },
-  "units-estimation": {
-    "solvable": 33,
-    "total": 35
-  },
-  "vectors": {
-    "solvable": 33,
     "total": 33
   },
+  "tricky-networks": {
+    "solvable": 35,
+    "total": 35
+  },
+  "units-estimation": {
+    "solvable": 27,
+    "total": 29
+  },
+  "vectors": {
+    "solvable": 31,
+    "total": 31
+  },
   "wave-basics": {
-    "solvable": 32,
+    "solvable": 33,
     "total": 33
   },
   "work-energy-theorem": {

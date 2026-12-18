@@ -150,7 +150,7 @@
   {
     "id": "hx-unit-03",
     "name": "Molecules of one ancient breath",
-    "module": "units-estimation",
+    "module": "ideal-gas",
     "difficulty": "Very Hard",
     "tags": [
       "fermi estimate",
@@ -168,7 +168,7 @@
   {
     "id": "hx-approx-01",
     "name": "Where classical kinetic energy breaks down",
-    "module": "approximations",
+    "module": "relativistic-energy",
     "difficulty": "Hard",
     "tags": [
       "taylor series",
@@ -243,7 +243,7 @@
   {
     "id": "hx-dgraph-02",
     "name": "Resistance from a semi-log discharge line",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Hard",
     "tags": [
       "semi-log",

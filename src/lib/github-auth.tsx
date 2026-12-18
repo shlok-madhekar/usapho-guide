@@ -5,12 +5,44 @@ import { useCallback, useEffect, useRef, useState } from "react";
 /**
  * Connects a contributor's GitHub account with the OAuth device flow.
  *
- * The token lives in sessionStorage (cleared when the tab closes) and is sent
+ * The token lives in this browser's localStorage, so closing the tab does not
+ * sign the contributor out; "Disconnect" removes it, and a token GitHub has
+ * revoked or expired is dropped the next time the page checks it. It is sent
  * per request to the content API, which uses it and forgets it. Nothing about
  * the contributor's GitHub account is stored on the server.
  */
 
 const KEY = "usapho-github-token";
+
+/** the stored token, moving one left in sessionStorage by older versions */
+function readToken(): string | null {
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved) return saved;
+    const old = sessionStorage.getItem(KEY);
+    if (old) {
+      try {
+        localStorage.setItem(KEY, old);
+        sessionStorage.removeItem(KEY);
+      } catch {
+        /* keep using it for this tab */
+      }
+    }
+    return old;
+  } catch {
+    return null; // storage blocked (private mode, embedded frame)
+  }
+}
+
+function writeToken(token: string | null) {
+  try {
+    if (token) localStorage.setItem(KEY, token);
+    else localStorage.removeItem(KEY);
+    sessionStorage.removeItem(KEY);
+  } catch {
+    /* storage blocked: the token still works until the tab closes */
+  }
+}
 
 export interface DeviceStep {
   userCode: string;
@@ -27,17 +59,23 @@ export function useGitHub() {
   const cancelled = useRef(false);
 
   useEffect(() => {
-    const saved = sessionStorage.getItem(KEY);
+    const saved = readToken();
     if (!saved) {
       setReady(true);
       return;
     }
     setToken(saved);
     fetch("/api/content?resource=me", { headers: { "x-github-token": saved } })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((r) => {
+        if (r.ok) return r.json();
+        // only a token GitHub rejected is dropped; a network blip or a 5xx
+        // must not sign the contributor out for good
+        return Promise.reject(r.status === 401 || r.status === 403 ? "revoked" : "unreachable");
+      })
       .then((d) => setLogin(d.login))
-      .catch(() => {
-        sessionStorage.removeItem(KEY);
+      .catch((why) => {
+        if (why !== "revoked") return;
+        writeToken(null);
         setToken(null);
       })
       .finally(() => setReady(true));
@@ -76,7 +114,7 @@ export function useGitHub() {
         if (poll.error) throw new Error(poll.error);
 
         if (poll.token) {
-          sessionStorage.setItem(KEY, poll.token);
+          writeToken(poll.token);
           setToken(poll.token);
           const me = await fetch("/api/content?resource=me", {
             headers: { "x-github-token": poll.token },
@@ -96,7 +134,7 @@ export function useGitHub() {
   }, []);
 
   const disconnect = useCallback(() => {
-    sessionStorage.removeItem(KEY);
+    writeToken(null);
     setToken(null);
     setLogin(null);
   }, []);

@@ -25,6 +25,17 @@ type Filter = (typeof FILTERS)[number];
  */
 const PAGE_SIZE = 40;
 
+/** every unit of both courses, in course order, for the Topic filter */
+const ALL_SECTIONS = DIVISIONS.flatMap((d) =>
+  d.sections.map((s) => ({
+    id: s.id,
+    // "Toolkit: Before You Start" reads as a topic without its subtitle
+    title: s.title.split(":")[0],
+    division: d.id,
+    divisionName: d.name,
+  }))
+);
+
 const ORIGIN_FILTERS: { key: Origin | "any"; label: string }[] = [
   { key: "any", label: "All sources" },
   { key: "original", label: "Written here" },
@@ -60,6 +71,9 @@ export default function ProblemsPage() {
   const { problems: ALL, failed } = useAllProblems();
   const [query, setQuery] = useState("");
   const [division, setDivision] = useState<string>("any");
+  // a unit of the course (Kinematics, Electrostatics...), narrower than a
+  // division and wider than one lesson
+  const [topic, setTopic] = useState<string>("any");
   const [difficulty, setDifficulty] = useState<Difficulty | "any">("any");
   const [origin, setOrigin] = useState<Origin | "any">("any");
   const [filter, setFilter] = useState<Filter>("all");
@@ -81,6 +95,7 @@ export default function ProblemsPage() {
     };
     setQuery(params.get("q") ?? "");
     setDivision(pick("division", DIVISIONS.map((d) => d.id), "any"));
+    setTopic(pick("topic", ALL_SECTIONS.map((s) => s.id), "any"));
     setDifficulty(pick<Difficulty | "any">("difficulty", DIFFICULTY_ORDER, "any"));
     setOrigin(pick("origin", ORIGIN_FILTERS.map((o) => o.key), "any"));
     setFilter(pick("show", FILTERS, "all"));
@@ -93,6 +108,7 @@ export default function ProblemsPage() {
     const params = new URLSearchParams();
     if (query.trim()) params.set("q", query);
     if (division !== "any") params.set("division", division);
+    if (topic !== "any") params.set("topic", topic);
     if (difficulty !== "any") params.set("difficulty", difficulty);
     if (origin !== "any") params.set("origin", origin);
     if (filter !== "all") params.set("show", filter);
@@ -102,17 +118,24 @@ export default function ProblemsPage() {
     // replaceState, not router.replace: no navigation per keystroke, and
     // Next keeps useSearchParams in step with it
     window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname);
-  }, [readUrl, query, division, difficulty, origin, filter]);
+  }, [readUrl, query, division, topic, difficulty, origin, filter]);
 
   // any change to the filters starts the list again from the top
   useEffect(() => {
     setShown(PAGE_SIZE);
-  }, [query, division, difficulty, origin, filter]);
+  }, [query, division, topic, difficulty, origin, filter]);
+
+  // a topic from the other course would match nothing, so picking a division
+  // clears it
+  useEffect(() => {
+    if (topic === "any" || division === "any") return;
+    if (ALL_SECTIONS.find((s) => s.id === topic)?.division !== division) setTopic("any");
+  }, [division, topic]);
 
   const moduleTitle = useMemo(() => {
-    const map: Record<string, { title: string; division: string }> = {};
-    for (const { module, division: d } of allModules())
-      map[module.slug] = { title: module.title, division: d.id };
+    const map: Record<string, { title: string; division: string; section: string }> = {};
+    for (const { module, division: d, section } of allModules())
+      map[module.slug] = { title: module.title, division: d.id, section: section.id };
     return map;
   }, []);
 
@@ -134,6 +157,7 @@ export default function ProblemsPage() {
       const isSolved = status === "solved" || status === "reviewed";
       if (division !== "any" && moduleTitle[p.module]?.division !== division)
         return false;
+      if (topic !== "any" && moduleTitle[p.module]?.section !== topic) return false;
       if (difficulty !== "any" && p.difficulty !== difficulty) return false;
       if (origin !== "any" && p.origin !== origin) return false;
       if (filter === "solved" && !isSolved) return false;
@@ -151,7 +175,7 @@ export default function ProblemsPage() {
         return false;
       return true;
     });
-  }, [ordered, query, division, difficulty, origin, filter, statuses, moduleTitle]);
+  }, [ordered, query, division, topic, difficulty, origin, filter, statuses, moduleTitle]);
 
   const page = useMemo(() => visible.slice(0, shown), [visible, shown]);
 
@@ -181,7 +205,8 @@ export default function ProblemsPage() {
         </h1>
         <p className="mt-3 max-w-[34rem] text-[var(--ink-soft)]">
           {TOTAL_SOLVABLE.toLocaleString("en-US")} problems you can check here, plus past exam
-          problems with links to the official archive.
+          problems with links to the official archive. An answer within 2% of the key
+          counts as correct, so 3 significant figures is enough.
         </p>
         <p className="sans mt-3 text-sm text-[var(--ink-faint)]">
           {solvedCount} of {TOTAL_PROBLEMS} solved
@@ -205,6 +230,20 @@ export default function ProblemsPage() {
               options={[
                 { key: "any", label: "All divisions" },
                 ...DIVISIONS.map((d) => ({ key: d.id, label: d.name })),
+              ]}
+            />
+            <Select
+              label="Topic"
+              value={topic}
+              onChange={setTopic}
+              options={[
+                { key: "any", label: "All topics" },
+                ...ALL_SECTIONS.filter((s) => division === "any" || s.division === division).map(
+                  (s) => ({
+                    key: s.id,
+                    label: division === "any" ? `${s.divisionName}: ${s.title}` : s.title,
+                  })
+                ),
               ]}
             />
             <Select

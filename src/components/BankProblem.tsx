@@ -199,17 +199,17 @@ function BankProblemInner({
             <Meta p={p} />
           </div>
         </div>
-        {solved && (
-          <span className="sans shrink-0 text-xs font-medium text-[var(--ok)]">
-            {status === "reviewed" ? "Reviewed" : "Solved"}
-          </span>
-        )}
         {status === "attempted" && (
           <span
             className="sans shrink-0 text-xs font-medium text-[var(--warn)]"
             title="Checked with a wrong answer and not solved yet"
           >
             Not solved yet
+          </span>
+        )}
+        {solved && (
+          <span className="sans shrink-0 text-xs font-medium text-[var(--ok)]">
+            {status === "reviewed" ? "Reviewed" : "Solved"}
           </span>
         )}
       </header>

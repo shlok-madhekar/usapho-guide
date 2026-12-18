@@ -16,7 +16,7 @@ import { TOTAL_PROBLEMS, TOTAL_SOLVABLE } from "@/lib/problem-counts";
 import { useProgress } from "@/lib/progress";
 import { matchesQuery } from "@/lib/search";
 
-const FILTERS = ["all", "unsolved", "solved", "starred", "solvable"] as const;
+const FILTERS = ["all", "unsolved", "retry", "solved", "starred", "solvable"] as const;
 type Filter = (typeof FILTERS)[number];
 
 /**
@@ -67,7 +67,7 @@ function useAllProblems() {
 }
 
 export default function ProblemsPage() {
-  const { problems: statuses } = useProgress();
+  const { problems: statuses, ready } = useProgress();
   const { problems: ALL, failed } = useAllProblems();
   const [query, setQuery] = useState("");
   const [division, setDivision] = useState<string>("any");
@@ -132,6 +132,23 @@ export default function ProblemsPage() {
     if (ALL_SECTIONS.find((s) => s.id === topic)?.division !== division) setTopic("any");
   }, [division, topic]);
 
+  // "To retry" lists the problems missed as of opening it, and keeps them
+  // while it is open: one solved there stays, marked Solved, instead of
+  // vanishing mid-answer. It leaves the list the next time it is opened.
+  const [retryIds, setRetryIds] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (filter !== "retry" || !ready) return;
+    setRetryIds(
+      new Set(
+        Object.entries(statuses)
+          .filter(([, s]) => s === "attempted")
+          .map(([id]) => id)
+      )
+    );
+    // statuses left out on purpose: a solve must not refresh the list
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filter, ready]);
+
   const moduleTitle = useMemo(() => {
     const map: Record<string, { title: string; division: string; section: string }> = {};
     for (const { module, division: d, section } of allModules())
@@ -162,6 +179,7 @@ export default function ProblemsPage() {
       if (origin !== "any" && p.origin !== origin) return false;
       if (filter === "solved" && !isSolved) return false;
       if (filter === "unsolved" && isSolved) return false;
+      if (filter === "retry" && !retryIds.has(p.id)) return false;
       if (filter === "starred" && !p.starred) return false;
       if (filter === "solvable" && !isSolvable(p)) return false;
       // each word may match a different field: "gauss sphere", "2024 rolling"
@@ -175,7 +193,7 @@ export default function ProblemsPage() {
         return false;
       return true;
     });
-  }, [ordered, query, division, topic, difficulty, origin, filter, statuses, moduleTitle]);
+  }, [ordered, query, division, topic, difficulty, origin, filter, statuses, moduleTitle, retryIds]);
 
   const page = useMemo(() => visible.slice(0, shown), [visible, shown]);
 
@@ -268,6 +286,7 @@ export default function ProblemsPage() {
                 ["all", "All"],
                 ["solvable", "Solvable here"],
                 ["unsolved", "Unsolved"],
+                ["retry", "To retry"],
                 ["solved", "Solved"],
                 ["starred", "Starred"],
               ] as [Filter, string][]
@@ -298,7 +317,9 @@ export default function ProblemsPage() {
         )}
         {ALL && visible.length === 0 && (
           <p className="mt-10 text-[var(--ink-soft)]">
-            Nothing matches those filters.
+            {filter === "retry"
+              ? "Nothing to retry. A problem is listed here when you check a wrong answer, until you solve it."
+              : "Nothing matches those filters."}
           </p>
         )}
 

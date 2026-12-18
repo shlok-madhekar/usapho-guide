@@ -170,6 +170,9 @@ function BankProblemInner({
     setVerdict(ok ? "right" : "wrong");
     track("problem_check", { id: p.id, ok, module: p.module ?? null });
     if (ok && !solved) setProblem(p.id, "solved");
+    // a miss is remembered, so the bank can list problems to come back to;
+    // it never overwrites a solve
+    else if (!ok && status === "none") setProblem(p.id, "attempted");
   };
 
   return (
@@ -196,6 +199,14 @@ function BankProblemInner({
             <Meta p={p} />
           </div>
         </div>
+        {status === "attempted" && (
+          <span
+            className="sans shrink-0 text-xs font-medium text-[var(--warn)]"
+            title="Checked with a wrong answer and not solved yet"
+          >
+            Not solved yet
+          </span>
+        )}
         {solved && (
           <span className="sans shrink-0 text-xs font-medium text-[var(--ok)]">
             {status === "reviewed" ? "Reviewed" : "Solved"}

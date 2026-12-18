@@ -569,16 +569,18 @@
   },
   {
     "id": "fma-2018-8",
-    "name": "F=ma 2018 Problem 8",
-    "module": "projectiles",
+    "name": "Rolling disk inside a hoop",
+    "module": "rolling",
     "difficulty": "Normal",
     "tags": [
-      "projectiles"
+      "rolling",
+      "rolling without slipping"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "F=ma 2018",
-    "url": "https://www.aapt.org/physicsteam/PT-exams.cfm",
+    "source": "F=ma 2018 Exam A, Problem 8",
+    "url": "https://www.aapt.org/physicsteam/2019/upload/Fma-2018-A.pdf#page=4",
+    "solutionUrl": "https://www.aapt.org/physicsteam/2019/upload/Fma-2018-A-Solutions.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -586,16 +588,18 @@
   },
   {
     "id": "fma-2019-4",
-    "name": "F=ma 2019 Problem 4",
-    "module": "motion-1d",
-    "difficulty": "Normal",
+    "name": "Mass dropped on an unstretched spring",
+    "module": "shm",
+    "difficulty": "Easy",
     "tags": [
-      "free fall"
+      "springs",
+      "shm"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "F=ma 2019",
-    "url": "https://www.aapt.org/physicsteam/PT-exams.cfm",
+    "source": "F=ma 2019 Exam A, Problem 4",
+    "url": "https://www.aapt.org/physicsteam/upload/2019_Fma_A.pdf#page=3",
+    "solutionUrl": "https://www.aapt.org/physicsteam/2020/upload/2019_Fma_A_solution.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -603,16 +607,18 @@
   },
   {
     "id": "fma-2020-12",
-    "name": "F=ma 2020 Problem 12",
-    "module": "newtons-laws-fbd",
-    "difficulty": "Normal",
+    "name": "Point mass hidden in a rod pendulum",
+    "module": "pendulums",
+    "difficulty": "Hard",
     "tags": [
-      "pulleys"
+      "physical pendulum",
+      "pendulums"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "F=ma 2020",
-    "url": "https://www.aapt.org/physicsteam/PT-exams.cfm",
+    "source": "F=ma 2020 Exam A, Problem 12",
+    "url": "https://www.aapt.org/physicsteam/upload/2020_Fma_A_v2.pdf#page=5",
+    "solutionUrl": "https://www.aapt.org/physicsteam/upload/2020_Fma_A_Solutions_v2.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -620,16 +626,18 @@
   },
   {
     "id": "fma-2020-20",
-    "name": "F=ma 2020 Problem 20",
-    "module": "energy-conservation",
+    "name": "Driving into a gusting wind",
+    "module": "power",
     "difficulty": "Hard",
     "tags": [
-      "collisions"
+      "power",
+      "drag"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "F=ma 2020",
-    "url": "https://www.aapt.org/physicsteam/PT-exams.cfm",
+    "source": "F=ma 2020 Exam A, Problem 20",
+    "url": "https://www.aapt.org/physicsteam/upload/2020_Fma_A_v2.pdf#page=8",
+    "solutionUrl": "https://www.aapt.org/physicsteam/upload/2020_Fma_A_Solutions_v2.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -637,16 +645,18 @@
   },
   {
     "id": "fma-2021-24",
-    "name": "F=ma 2021 Problem 24",
-    "module": "rotational-dynamics",
+    "name": "Catching up on the same orbit",
+    "module": "keplers-laws",
     "difficulty": "Hard",
     "tags": [
-      "torque"
+      "orbits",
+      "kepler"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "F=ma 2021",
-    "url": "https://www.aapt.org/physicsteam/upload/F-ma-2021.pdf",
+    "source": "F=ma 2021, Problem 24",
+    "url": "https://www.aapt.org/physicsteam/upload/F-ma-2021.pdf#page=10",
+    "solutionUrl": "https://www.aapt.org/physicsteam/upload/F-ma-2021-Solutions.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -654,16 +664,19 @@
   },
   {
     "id": "fma-2016-20",
-    "name": "F=ma 2016 Problem 20",
-    "module": "shm",
+    "name": "Prism that tips before it slides",
+    "module": "torque-equilibrium",
     "difficulty": "Hard",
     "tags": [
-      "shm"
+      "tipping",
+      "friction",
+      "statics"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "F=ma 2016",
-    "url": "https://www.aapt.org/physicsteam/2016/upload/exam1-2016-3-1-2.pdf",
+    "source": "F=ma 2016, Problem 20",
+    "url": "https://www.aapt.org/physicsteam/2016/upload/exam1-2016-3-1-2.pdf#page=12",
+    "solutionUrl": "https://www.aapt.org/physicsteam/2016/upload/exam1-2016-3-1-solutions.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -671,16 +684,18 @@
   },
   {
     "id": "usapho-2015-a1",
-    "name": "USAPhO 2015 Problem A1",
-    "module": "gauss-law",
-    "difficulty": "Hard",
+    "name": "Quantum limit of a bouncing ball",
+    "module": "de-broglie",
+    "difficulty": "Very Hard",
     "tags": [
-      "gauss"
+      "de broglie",
+      "estimation"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "USAPhO 2015",
-    "url": "https://www.aapt.org/physicsteam/2015/upload/E3-2-5.pdf",
+    "source": "USAPhO 2015, Problem A1",
+    "url": "https://www.aapt.org/physicsteam/upload/USAPhO-2015.pdf#page=3",
+    "solutionUrl": "https://www.aapt.org/physicsteam/upload/USAPhO-2015-Solutions-2.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -688,16 +703,19 @@
   },
   {
     "id": "usapho-2018-b1",
-    "name": "USAPhO 2018 Problem B1",
-    "module": "heat-engines",
+    "name": "Potential of a charged cube",
+    "module": "electric-potential",
     "difficulty": "Very Hard",
     "tags": [
-      "cycles"
+      "potential",
+      "superposition",
+      "scaling"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "USAPhO 2018",
-    "url": "https://www.aapt.org/physicsteam/2019/upload/USAPhO-2018.pdf",
+    "source": "USAPhO 2018, Problem B1",
+    "url": "https://www.aapt.org/physicsteam/upload/USAPhO-2018.pdf#page=7",
+    "solutionUrl": "https://www.aapt.org/physicsteam/upload/USAPhO-2018-Solutions-2.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -705,16 +723,18 @@
   },
   {
     "id": "usapho-2017-a2",
-    "name": "USAPhO 2017 Problem A2",
-    "module": "sr-kinematics",
+    "name": "Carnot engine between finite bodies",
+    "module": "heat-engines",
     "difficulty": "Very Hard",
     "tags": [
-      "relativity"
+      "carnot",
+      "entropy"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "USAPhO 2017",
-    "url": "https://www.aapt.org/physicsteam/2018/upload/2017-USAPhO-exam-2.pdf",
+    "source": "USAPhO 2017, Problem A2",
+    "url": "https://www.aapt.org/physicsteam/upload/USAPhO-2017.pdf#page=3",
+    "solutionUrl": "https://www.aapt.org/physicsteam/upload/USAPhO-2017-Solutions-2.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -722,16 +742,19 @@
   },
   {
     "id": "usapho-2019-b1",
-    "name": "USAPhO 2019 Problem B1",
-    "module": "wave-basics",
+    "name": "Strain in the membrane",
+    "module": "conductors-capacitance",
     "difficulty": "Very Hard",
     "tags": [
-      "doppler"
+      "capacitors",
+      "springs",
+      "energy"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "USAPhO 2019",
-    "url": "https://www.aapt.org/physicsteam/upload/2019_USAPhO.pdf",
+    "source": "USAPhO 2019, Problem B1",
+    "url": "https://www.aapt.org/physicsteam/upload/USAPhO-2019.pdf#page=8",
+    "solutionUrl": "https://www.aapt.org/physicsteam/upload/USAPhO-2019-Solutions-2.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -739,16 +762,18 @@
   },
   {
     "id": "usapho-2016-b2",
-    "name": "USAPhO 2016 Problem B2",
-    "module": "lenses-mirrors",
+    "name": "Electron orbiting inside a charged sphere",
+    "module": "gauss-law",
     "difficulty": "Very Hard",
     "tags": [
-      "lenses"
+      "gauss",
+      "orbits"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "USAPhO 2016",
-    "url": "https://www.aapt.org/physicsteam/upload/USAPhO-2016.pdf",
+    "source": "USAPhO 2016, Problem B2",
+    "url": "https://www.aapt.org/physicsteam/upload/USAPhO-2016-2.pdf#page=9",
+    "solutionUrl": "https://www.aapt.org/physicsteam/upload/USAPhO-2016-Solutions-2.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -756,16 +781,18 @@
   },
   {
     "id": "usapho-2019-a3",
-    "name": "USAPhO 2019 Problem A3",
-    "module": "kirchhoff",
+    "name": "Electric slide",
+    "module": "current-resistance",
     "difficulty": "Very Hard",
     "tags": [
-      "transients"
+      "drift",
+      "space charge"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "USAPhO 2019",
-    "url": "https://www.aapt.org/physicsteam/upload/2019_USAPhO.pdf",
+    "source": "USAPhO 2019, Problem A3",
+    "url": "https://www.aapt.org/physicsteam/upload/USAPhO-2019.pdf#page=6",
+    "solutionUrl": "https://www.aapt.org/physicsteam/upload/USAPhO-2019-Solutions-2.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -773,16 +800,18 @@
   },
   {
     "id": "usapho-2014-b1",
-    "name": "USAPhO 2014 Problem B1",
-    "module": "kinetic-theory",
+    "name": "Ball through a drilled block",
+    "module": "collisions",
     "difficulty": "Very Hard",
     "tags": [
-      "kinetic theory"
+      "momentum",
+      "collisions"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "USAPhO 2014",
-    "url": "https://www.aapt.org/physicsteam/2015/upload/E3-2-2.pdf",
+    "source": "USAPhO 2014, Problem B1",
+    "url": "https://www.aapt.org/physicsteam/upload/USAPhO-2014.pdf#page=7",
+    "solutionUrl": "https://www.aapt.org/physicsteam/upload/USAPhO-2014-Solutions.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -790,16 +819,18 @@
   },
   {
     "id": "usapho-2013-a3",
-    "name": "USAPhO 2013 Problem A3",
-    "module": "faraday-lenz",
+    "name": "Muons in a storage ring",
+    "module": "magnetic-force",
     "difficulty": "Very Hard",
     "tags": [
-      "faraday"
+      "cyclotron",
+      "relativity"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "USAPhO 2013",
-    "url": "https://www.aapt.org/physicsteam/2014/upload/E3-1-7.pdf",
+    "source": "USAPhO 2013, Problem A3",
+    "url": "https://www.aapt.org/physicsteam/upload/USAPhO-2013.pdf#page=4",
+    "solutionUrl": "https://www.aapt.org/physicsteam/upload/USAPhO-2013-Solutions.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -807,16 +838,18 @@
   },
   {
     "id": "usapho-2017-b2",
-    "name": "USAPhO 2017 Problem B2",
-    "module": "faraday-lenz",
+    "name": "A homemade Van de Graaff accelerator",
+    "module": "conductors-capacitance",
     "difficulty": "Very Hard",
     "tags": [
-      "induction"
+      "capacitance",
+      "current"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "USAPhO 2017",
-    "url": "https://www.aapt.org/physicsteam/2018/upload/2017-USAPhO-exam-2.pdf",
+    "source": "USAPhO 2017, Problem B2",
+    "url": "https://www.aapt.org/physicsteam/upload/USAPhO-2017.pdf#page=9",
+    "solutionUrl": "https://www.aapt.org/physicsteam/upload/USAPhO-2017-Solutions-2.pdf",
     "statement": "",
     "answer": null,
     "unit": "",
@@ -824,15 +857,16 @@
   },
   {
     "id": "ipho-2012-1a",
-    "name": "IPhO 2012 Problem 1a",
+    "name": "Lobbing a ball onto a dome",
     "module": "projectiles",
     "difficulty": "Very Hard",
     "tags": [
-      "bounces"
+      "projectiles",
+      "optimization"
     ],
     "starred": false,
     "origin": "exam",
-    "source": "IPhO 2012",
+    "source": "IPhO 2012, Problem 1 Part A",
     "url": "https://ipho.olimpicos.net/pdf/IPhO_2012_Q1.pdf",
     "statement": "",
     "answer": null,
@@ -897,7 +931,7 @@
     "difficulty": "Normal",
     "tags": [],
     "starred": false,
-    "origin": "exam",
+    "origin": "original",
     "source": "USAPhO Guide",
     "statement": "A car moves on a circular path of radius 600 m. At some instant its speed is 30 m/s and increasing at 2 m/s². What is the magnitude of the car's acceleration at that instant, in m/s²?",
     "answer": 2.5,
@@ -925,7 +959,7 @@
     "difficulty": "Normal",
     "tags": [],
     "starred": false,
-    "origin": "exam",
+    "origin": "original",
     "source": "USAPhO Guide",
     "statement": "In a photoelectric experiment on a metal surface, the stopping potential is 1.8 V for light of wavelength 300 nm and 0.9 V for light of wavelength 400 nm. What is the cutoff wavelength $\\lambda_0$ (the longest wavelength that can eject electrons) for the metal, in nm?",
     "answer": 600,
@@ -10148,7 +10182,7 @@
   {
     "id": "hx-unit-03",
     "name": "Molecules of one ancient breath",
-    "module": "units-estimation",
+    "module": "ideal-gas",
     "difficulty": "Very Hard",
     "tags": [
       "fermi estimate",
@@ -10166,7 +10200,7 @@
   {
     "id": "hx-approx-01",
     "name": "Where classical kinetic energy breaks down",
-    "module": "approximations",
+    "module": "relativistic-energy",
     "difficulty": "Hard",
     "tags": [
       "taylor series",
@@ -10241,7 +10275,7 @@
   {
     "id": "hx-dgraph-02",
     "name": "Resistance from a semi-log discharge line",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Hard",
     "tags": [
       "semi-log",
@@ -44069,7 +44103,7 @@
   {
     "id": "tk-units-23",
     "name": "Speed of sound from dimensional analysis",
-    "module": "units-estimation",
+    "module": "wave-basics",
     "difficulty": "Easy",
     "tags": [
       "dimensional analysis",
@@ -44105,7 +44139,7 @@
   {
     "id": "tk-units-25",
     "name": "Energy released by a hurricane in a day",
-    "module": "units-estimation",
+    "module": "first-law",
     "difficulty": "Normal",
     "tags": [
       "Fermi estimate",
@@ -44141,7 +44175,7 @@
   {
     "id": "tk-units-27",
     "name": "Air molecules in a bedroom",
-    "module": "units-estimation",
+    "module": "ideal-gas",
     "difficulty": "Easy",
     "tags": [
       "Fermi estimate",
@@ -44159,7 +44193,7 @@
   {
     "id": "tk-units-28",
     "name": "Building the Stefan-Boltzmann constant",
-    "module": "units-estimation",
+    "module": "first-law",
     "difficulty": "Normal",
     "tags": [
       "dimensional analysis",
@@ -44177,7 +44211,7 @@
   {
     "id": "tk-units-29",
     "name": "The Planck length",
-    "module": "units-estimation",
+    "module": "de-broglie",
     "difficulty": "Normal",
     "tags": [
       "dimensional analysis",
@@ -44462,7 +44496,7 @@
   {
     "id": "tk-vec-15",
     "name": "Magnetic force on an ion",
-    "module": "vectors",
+    "module": "magnetic-force",
     "difficulty": "Normal",
     "tags": [
       "cross product",
@@ -44700,7 +44734,7 @@
   {
     "id": "tk-vec-28",
     "name": "Proton in a general field",
-    "module": "vectors",
+    "module": "magnetic-force",
     "difficulty": "Normal",
     "tags": [
       "cross product",
@@ -45356,7 +45390,7 @@
   {
     "id": "tk-int-06",
     "name": "Total charge from a ramping current",
-    "module": "integrals",
+    "module": "current-resistance",
     "difficulty": "Normal",
     "tags": [
       "current",
@@ -45426,7 +45460,7 @@
   {
     "id": "tk-int-10",
     "name": "RMS of a sinusoidal voltage",
-    "module": "integrals",
+    "module": "current-resistance",
     "difficulty": "Easy",
     "tags": [
       "average value",
@@ -45479,7 +45513,7 @@
   {
     "id": "tk-int-13",
     "name": "Energy stored in a charging capacitor",
-    "module": "integrals",
+    "module": "conductors-capacitance",
     "difficulty": "Easy",
     "tags": [
       "capacitor",
@@ -45852,7 +45886,7 @@
   {
     "id": "tk-approx-04",
     "name": "Fraction of a sample decayed in a short time",
-    "module": "approximations",
+    "module": "radioactivity",
     "difficulty": "Easy",
     "tags": [
       "exponential expansion",
@@ -45888,7 +45922,7 @@
   {
     "id": "tk-approx-06",
     "name": "Gamma factor for a slow particle",
-    "module": "approximations",
+    "module": "sr-kinematics",
     "difficulty": "Easy",
     "tags": [
       "binomial approximation",
@@ -45906,7 +45940,7 @@
   {
     "id": "tk-approx-07",
     "name": "Area expansion of a metal plate",
-    "module": "approximations",
+    "module": "first-law",
     "difficulty": "Easy",
     "tags": [
       "binomial approximation",
@@ -45960,7 +45994,7 @@
   {
     "id": "tk-approx-10",
     "name": "Refraction at a small angle of incidence",
-    "module": "approximations",
+    "module": "reflection-refraction",
     "difficulty": "Easy",
     "tags": [
       "small angle",
@@ -45978,7 +46012,7 @@
   {
     "id": "tk-approx-11",
     "name": "Second-order correction to kinetic energy",
-    "module": "approximations",
+    "module": "relativistic-energy",
     "difficulty": "Easy",
     "tags": [
       "binomial approximation",
@@ -46050,7 +46084,7 @@
   {
     "id": "tk-approx-15",
     "name": "Deviation by a thin prism",
-    "module": "approximations",
+    "module": "reflection-refraction",
     "difficulty": "Easy",
     "tags": [
       "small angle",
@@ -46104,7 +46138,7 @@
   {
     "id": "tk-approx-18",
     "name": "Redshift of a receding star",
-    "module": "approximations",
+    "module": "doppler",
     "difficulty": "Easy",
     "tags": [
       "binomial approximation",
@@ -46122,7 +46156,7 @@
   {
     "id": "tk-approx-19",
     "name": "Length contraction of an airliner",
-    "module": "approximations",
+    "module": "sr-kinematics",
     "difficulty": "Easy",
     "tags": [
       "binomial approximation",
@@ -46158,7 +46192,7 @@
   {
     "id": "tk-approx-21",
     "name": "Field of a distant dipole",
-    "module": "approximations",
+    "module": "coulomb-superposition",
     "difficulty": "Easy",
     "tags": [
       "binomial approximation",
@@ -46267,7 +46301,7 @@
   {
     "id": "tk-approx-27",
     "name": "Counting Newton's rings",
-    "module": "approximations",
+    "module": "thin-film",
     "difficulty": "Normal",
     "tags": [
       "binomial approximation",
@@ -46304,7 +46338,7 @@
   {
     "id": "tk-approx-29",
     "name": "Why GPS clocks need a correction",
-    "module": "approximations",
+    "module": "sr-kinematics",
     "difficulty": "Normal",
     "tags": [
       "binomial approximation",
@@ -46450,7 +46484,7 @@
   {
     "id": "tk-strat-07",
     "name": "Field at the Midpoint of Two Equal Charges",
-    "module": "problem-strategy",
+    "module": "coulomb-superposition",
     "difficulty": "Easy",
     "tags": [
       "symmetry",
@@ -46486,7 +46520,7 @@
   {
     "id": "tk-strat-09",
     "name": "Balanced Wheatstone Bridge",
-    "module": "problem-strategy",
+    "module": "tricky-networks",
     "difficulty": "Easy",
     "tags": [
       "symmetry",
@@ -46522,7 +46556,7 @@
   {
     "id": "tk-strat-11",
     "name": "Ring of Charge on Its Axis",
-    "module": "problem-strategy",
+    "module": "charge-distributions",
     "difficulty": "Normal",
     "tags": [
       "symmetry",
@@ -46612,7 +46646,7 @@
   {
     "id": "tk-strat-16",
     "name": "Cube of Resistors: Body Diagonal",
-    "module": "problem-strategy",
+    "module": "tricky-networks",
     "difficulty": "Normal",
     "tags": [
       "symmetry",
@@ -46630,7 +46664,7 @@
   {
     "id": "tk-strat-17",
     "name": "Infinite Ladder Network",
-    "module": "problem-strategy",
+    "module": "tricky-networks",
     "difficulty": "Normal",
     "tags": [
       "symmetry",
@@ -46738,7 +46772,7 @@
   {
     "id": "tk-strat-23",
     "name": "Cube of Resistors: Face Diagonal",
-    "module": "problem-strategy",
+    "module": "tricky-networks",
     "difficulty": "Hard",
     "tags": [
       "symmetry",
@@ -46756,7 +46790,7 @@
   {
     "id": "tk-strat-24",
     "name": "Uniform Sphere with an Off-Center Cavity",
-    "module": "problem-strategy",
+    "module": "gauss-law",
     "difficulty": "Hard",
     "tags": [
       "superposition",
@@ -46828,7 +46862,7 @@
   {
     "id": "tk-strat-28",
     "name": "Flux Through One Face from a Corner Charge",
-    "module": "problem-strategy",
+    "module": "gauss-law",
     "difficulty": "Hard",
     "tags": [
       "symmetry",
@@ -46846,7 +46880,7 @@
   {
     "id": "tk-strat-29",
     "name": "Infinite Grid of Resistors",
-    "module": "problem-strategy",
+    "module": "tricky-networks",
     "difficulty": "Hard",
     "tags": [
       "symmetry",
@@ -47045,7 +47079,7 @@
   {
     "id": "tk-data-10",
     "name": "Resistance from a V-I graph",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Easy",
     "tags": [
       "slope",
@@ -47099,7 +47133,7 @@
   {
     "id": "tk-data-13",
     "name": "Capacitance from a semi-log discharge plot",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Normal",
     "tags": [
       "semi-log",
@@ -47118,7 +47152,7 @@
   {
     "id": "tk-data-14",
     "name": "Half-life from a semi-log decay plot",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Easy",
     "tags": [
       "semi-log",
@@ -47136,7 +47170,7 @@
   {
     "id": "tk-data-15",
     "name": "Ohm's law with a contact-resistance intercept",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Easy",
     "tags": [
       "intercept",
@@ -47154,7 +47188,7 @@
   {
     "id": "tk-data-16",
     "name": "Planck's constant from stopping voltage versus frequency",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Normal",
     "tags": [
       "slope",
@@ -47172,7 +47206,7 @@
   {
     "id": "tk-data-17",
     "name": "Least-squares slope of resistance versus temperature",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Normal",
     "tags": [
       "least-squares",
@@ -47335,7 +47369,7 @@
   {
     "id": "tk-data-26",
     "name": "Focal length from the intercept of a 1/v versus 1/u plot",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Normal",
     "tags": [
       "linearization",
@@ -47354,7 +47388,7 @@
   {
     "id": "tk-data-27",
     "name": "Half-life with a constant background",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Normal",
     "tags": [
       "semi-log",
@@ -47391,7 +47425,7 @@
   {
     "id": "tk-data-29",
     "name": "Uncertainty in Planck's constant from a fitted slope",
-    "module": "data-graphs",
+    "module": "data-uncertainty",
     "difficulty": "Normal",
     "tags": [
       "least-squares",
